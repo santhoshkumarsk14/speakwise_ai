@@ -1,0 +1,163 @@
+Product Name Suggestion
+
+SpeakWise AI
+
+“Speak smarter, sound professional — in every meeting.”
+
+💡 One-Line Pitch
+
+SpeakWise AI helps teams and individuals improve spoken English in real-time during meetings — by giving instant grammar, tone, and vocabulary feedback for every speaker.
+
+🎯 Target Users
+Category	Example Users	Core Benefit
+💼 Professionals	Remote workers, startup teams	Speak confidently in global meetings
+🎓 Students	IELTS, TOEFL, or job seekers	Improve fluency and vocabulary
+🧑‍🏫 Trainers	Communication coaches, teachers	Get AI feedback reports for each student
+🌍 Non-native speakers	Multilingual professionals	Sound more natural and professional
+🧱 Core Features (MVP → Scale)
+✅ MVP Features
+
+🎙️ Real-time transcription (via Whisper or Deepgram)
+
+✍️ AI correction & professional suggestion
+
+Grammar, sentence clarity, vocabulary improvement
+
+👥 Multi-speaker identification
+
+📊 Post-meeting summary
+
+Mistakes, improvements, vocabulary suggestions
+
+💬 Chat-style view
+
+Left = Original, Right = Corrected/Suggested
+
+🚀 Advanced (Premium) Features
+
+🔊 Pronunciation feedback (AI accent analysis)
+
+🧠 Personalized improvement dashboard
+
+📈 Weekly reports with top mistakes & fluency score
+
+🌐 Integration with Zoom, Google Meet, MS Teams
+
+🧑‍🏫 AI Coach Mode (for English tutors)
+
+💰 Subscription Tiers
+Plan	Price (Monthly)	Features
+Free	₹0	20 minutes transcription/month, single user
+Pro	₹499	Unlimited meetings, multi-speaker, AI feedback, downloadable reports
+Team	₹1999	Up to 10 users, shared reports, analytics dashboard
+Enterprise	Custom	Integration + admin controls
+
+Payment Gateway: Stripe / Razorpay / Lemon Squeezy
+
+🏗️ Tech Stack for Replit-Friendly Micro-SaaS
+Layer	Tech
+Frontend	React.js + Tailwind CSS
+Backend	Node.js + Express
+AI APIs	OpenAI (Whisper + GPT-4o-mini)
+Auth	Clerk / Firebase Auth
+DB	Supabase / MongoDB
+Payment	Stripe / Razorpay
+Hosting	Replit / Render / Vercel
+🧠 Development Flow (Step-by-Step)
+1️⃣ Landing Page
+
+Prompt (for GPT-based generation):
+
+Create a modern landing page for a micro-SaaS called SpeakWise AI, an AI-powered English Speaking Coach. The hero section should include a clear headline, tagline, CTA buttons (“Try Free”, “Watch Demo”), product mockup, and testimonial cards. Use a professional gradient background (blue-gray), Tailwind CSS, and animated icons.
+
+Sections to include:
+
+Hero with CTA
+
+How it works (3 steps)
+
+Feature cards
+
+Pricing plans
+
+Testimonials
+
+FAQ
+
+Footer with contact + social links
+
+2️⃣ Authentication Flow
+
+Prompt:
+
+Build a React authentication system using Firebase Auth (email/password + Google login).
+After login, redirect users to /dashboard.
+If user is new, store name/email/subscription level in Supabase.
+Add “Upgrade Plan” button linked to Stripe checkout.
+
+3️⃣ Subscription & Billing
+
+Prompt:
+
+Integrate Stripe Billing for subscription management.
+Plans: Free, Pro, Team.
+Each plan has its feature flags stored in Supabase.
+After payment success, update subscription_tier for user.
+
+4️⃣ Meeting & Correction Dashboard
+
+Prompt:
+
+Build a dashboard with two main panels:
+
+Left panel: Live transcript (speaker-wise)
+
+Right panel: AI-corrected version + suggestions (grammar + professional phrasing).
+Each speaker’s text should appear in real-time, powered by Whisper → GPT correction chain.
+
+5️⃣ AI Processing Backend
+
+Prompt:
+
+Create a Node.js backend with the following flow:
+
+Receive small audio chunks from frontend (WebRTC).
+
+Send each chunk to Whisper API for transcription.
+
+Pass transcribed text to GPT-4o-mini for grammar correction and vocabulary improvement.
+
+Send corrected text back to frontend in WebSocket stream.
+
+Example API prompt for correction:
+
+You are an English communication coach.
+User's sentence: "I am not go meeting yesterday."
+1️⃣ Correct grammar and sentence structure.
+2️⃣ Suggest a more professional version if needed.
+3️⃣ Output both clearly:
+- Corrected: "I didn’t go to the meeting yesterday."
+- Professional: "Unfortunately, I couldn’t attend the meeting yesterday."
+
+6️⃣ Analytics & Improvement
+
+Prompt:
+
+After each meeting, summarize:
+
+User's top 5 common mistakes
+
+5 suggested words to use more often
+
+Fluency score (1–10)
+Store results in Supabase meeting_reports table and display charts with Recharts in /analytics.
+
+🌟 Long-Term Vision
+
+You can grow SpeakWise AI into:
+
+Chrome extension (auto-correct during Google Meet)
+
+Mobile app for English speaking practice
+
+White-label version for schools & training institutes
